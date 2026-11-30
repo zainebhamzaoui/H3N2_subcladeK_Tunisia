@@ -87,7 +87,7 @@ The phylogeny is inferred as unrooted. The manuscript figure uses a display root
 
 - The exact historical sequence-preparation and MAFFT command have not yet been documented in the public workflow.
 - The comparator-selection strategy has been recovered from the original selection records, but executable selection code and its detailed input requirements are not yet provided here.
-- Processing code converting reconstructed nucleotide states into branch amino acid annotations and the preparation of the final annotated tree figure are not yet provided here.
+- - Final tree figure assembly remains manual. The code exporting ancestral branch annotations and nucleotide-state probabilities is available in `scripts/08_export_ancestral_HA_annotations.py`, with instructions in `PHYLOGENETIC_WORKFLOW.md`.
 - The laboratory surveillance aggregation and figure-generation scripts described in the manuscript are not included in this repository.
 - Environment requirements and legacy input instructions require harmonization with the versioned workflow.
 
