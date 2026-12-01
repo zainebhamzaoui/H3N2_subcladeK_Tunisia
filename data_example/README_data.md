@@ -1,80 +1,142 @@
-# Input data and revised HA substitution workflow
+# Input data and verified HA substitution workflow
 
-## Sequence dataset
+## Study sequences and analysis subset
 
-The phylogenetic sequence dataset is identified by GISAID EPI_SET_261027se:
+The phylogenetic dataset is identified by GISAID EPI_SET_261027se:
 https://doi.org/10.55876/gis8.261027se
 
-Only HA was analyzed. Raw GISAID sequences are not supplied in this repository.
-Retrieve sequences through GISAID with appropriate access credentials and
-acknowledge their contributors. The EPI_SET identifies the phylogenetic dataset;
-it does not identify the Nextclade reference dataset.
+It contains 67 HA sequences: 39 Tunisian viruses, 26 international comparators
+and two vaccine reference viruses. Retrieve study sequences through GISAID and
+follow its access and acknowledgement requirements. Raw GISAID sequences and
+alignments are not redistributed in this repository.
 
-## Curated analysis subset
+Only the 37 Tunisian subclade K sequences contribute to substitution frequencies.
+Their curated isolate accessions are listed in
+`data_example/Tunisian_K_37_accessions.txt`. The Tunisian J.2.2 and J.2.4.2
+sequences are excluded from that frequency analysis. Distinct strains with
+identical HA sequences remain distinct observations; repeated database records
+for the same strain were curated before preparing this accession list.
 
-`data_example/Tunisian_K_37_accessions.txt` lists the 37 retained Tunisian
-subclade K isolate accessions. The phylogeny contains 39 Tunisian viruses, but
-the Tunisian J.2.2 and J.2.4.2 viruses are excluded from K substitution frequencies.
-The accession list selects one curated record per strain. It does not remove
-identical HA sequences from distinct strains.
+## Inputs and reference resources
 
-## Required input
+Run commands from the repository root. Supply the curated HA coding sequences as
+`HA_67_sequences_CDS_1701nt.fasta`, with strain names and EPI_ISL accessions in
+the headers. The study coding sequences were standardized to 1,701 nucleotides.
+Script 01 does not select strains or trim coding regions. Sequence preparation
+and alignment are described separately in `PHYLOGENETIC_WORKFLOW.md`.
 
-Place the Nextclade TSV export containing the curated sequences at:
-`results/nextclade_HA.tsv`.
+The original characterization used Nextclade Web v3.26.0 with:
 
-Sequence headers must contain both the strain name and EPI_ISL accession.
-The extraction script checks the curated accessions, K assignments, quality
-status and region-specific substitution labels. It stops if unknown amino-acid
-positions or amino-acid indels require review. It does not run Nextclade itself.
-The original Nextclade software version, reference dataset name and dataset
-version still need to be documented. Do not assume the dataset currently
-available online is identical to the one used for the existing results.
+- Dataset: `nextstrain/flu/h3n2/ha/EPI1857216`.
+- Dataset tag: `2026-08-07--07-54-41Z`.
+- Reference: A/Darwin/6/2021, HA accession EPI1857216.
 
-## Run from the repository root
+The GISAID EPI_SET identifies study sequences; the Nextclade dataset identifies
+reference and classification resources. They are different inputs.
 
-Python 3 is required. The plotting script also requires matplotlib.
+The revised script 01 provides a CLI reproduction using Nextclade 3.26.0 and the
+same dataset tag. It was checked against the original study export: subclade
+assignments, quality-control status and amino acid substitution calls matched
+for all 67 records. This script was prepared during revision; it is not presented
+as the historical command used for the original Web analysis.
+
+## Software
+
+The revision-stage Python checks used Python 3.12.14. Scripts 02, 06, 07 and 08
+use the Python standard library. Script 03 additionally requires Matplotlib;
+the verified Python package versions are in `environment/requirements.txt`.
+Nextclade 3.26.0 is installed separately from these Python packages.
+
+For plotting, install the listed packages in an appropriate Python environment:
 
 ```bash
+python3 -m pip install -r environment/requirements.txt
+```
+
+## Run the substitution workflow
+
+```bash
+bash scripts/01_run_nextclade_HA.sh HA_67_sequences_CDS_1701nt.fasta
+
 python3 scripts/02_extract_HA_substitutions.py \
   --nextclade results/nextclade_HA.tsv \
   --accessions data_example/Tunisian_K_37_accessions.txt \
   --outdir results
 
-python3 scripts/03_generate_lollipop_HA.py
+python3 scripts/06_antigenic_annotation.py \
+  --input results/HA_Tunisia_mutation_counts.csv \
+  --output results/HA_Tunisia_antigenic_annotation.csv
 
-python3 scripts/06_antigenic_annotation.py
-
-python3 scripts/07_generate_supplementary_tables.py
+python3 scripts/07_generate_supplementary_tables.py \
+  --input results/HA_Tunisia_antigenic_annotation.csv \
+  --outdir supplementary_tables
 ```
 
-The lollipop displays all observed substitutions and marks the main-substitution
-threshold. Main substitutions are present in all sequences or all but one
-sequence (at least 36 of 37). Counts refer to differences from the Nextclade
-reference, not necessarily to changes specific to K or differences from a vaccine.
+An existing study Nextclade TSV export can instead be placed at
+`results/nextclade_HA.tsv`, after which the workflow starts at script 02.
+Script 02 checks the curated accessions, K assignments, quality-control status
+and region-specific substitution labels. It stops when unknown amino acid
+positions or amino acid indels require review.
 
-## Expected results for the checked export
+Script 01 writes `results/nextclade_HA.tsv`, `results/nextclade_HA.json` and
+`results/nextclade_run_provenance.json`. The provenance file records software
+and dataset versions, input and output SHA256 hashes and summary counts.
+Generated exports containing GISAID sequence data should not be committed to
+this public repository.
 
-37 sequences; 33 distinct amino-acid substitutions; 17 main substitutions
-(15 in 37/37 sequences and two in 36/37 sequences).
+## Expected substitution results and interpretation
 
-Script 02 outputs the complete count table, main-substitution table,
-presence/absence matrix and an extraction summary with input SHA256 hashes.
-Script 03 outputs PNG, PDF and editable SVG plots.
-Script 06 outputs site annotations following Table 3 of Lees et al. (2010),
+For the checked study input, scripts 02, 06 and 07 reproduce:
+
+- 37 Tunisian K sequences.
+- 33 distinct amino acid substitutions relative to A/Darwin/6/2021.
+- 17 high-frequency substitutions, present in at least 36 of 37 sequences.
+- Fifteen substitutions in 37/37 sequences; HA1:S144N and HA1:I223V in 36/37.
+
+The complete generated `Supplementary_Table_S4_HA_substitutions.csv` was checked
+against the repository table, with all records and fields matching.
+Script 02 also exports a substitution presence/absence matrix and an extraction
+summary with input SHA256 hashes.
+
+The legacy CSV field `Main_substitution`, filenames containing `main` or `Main`,
+and the plotting option `--main-only` refer to the same descriptive
+high-frequency threshold. These names are retained for compatibility between
+the published scripts. They do not indicate demonstrated biological effects.
+
+HA1 antigenic-site annotations follow Table 3 of Lees et al. (2010),
 https://doi.org/10.1093/bioinformatics/btq160, distinguishing previously
-identified residues from proposed additional assignments. The A-E scheme applies
-to HA1, not to signal peptide or HA2. Location alone does not demonstrate altered
-antigenicity.
-Script 07 exports the substitution table (provisionally Supplementary Table S4)
-and the main-substitution subset. Surveillance and sequence metadata tables are
-prepared separately from their respective sources.
+identified residues from proposed additional assignments. Sites A-E are not
+assigned to the signal peptide or HA2. Location within an antigenic site does
+not demonstrate altered antigenicity. Differences from A/Darwin/6/2021 are not
+necessarily changes acquired specifically during the emergence of K.
 
-## Scope of this update
+## Optional frequency plots
 
-Closest-neighbor and regional-frequency analyses are excluded from the revised
-manuscript. These commands document the revised substitution workflow only.
-Phylogenetic inference, ancestral-state processing and final tree figure
-preparation require separate documentation before the repository can be described
-as reproducing all manuscript analyses. The existing script 01 and unversioned
-environment requirements have not yet been fully updated.
+```bash
+python3 scripts/03_generate_lollipop_HA.py \
+  --input results/HA_Tunisia_mutation_counts.csv \
+  --out-prefix results/Figure_HA_lollipop
+
+python3 scripts/03_generate_lollipop_HA.py \
+  --input results/HA_Tunisia_mutation_counts.csv \
+  --main-only \
+  --out-prefix results/Figure_HA_high_frequency
+```
+
+The first command displays all 33 substitutions; the second displays the 17
+high-frequency substitutions. Both commands export PNG, PDF and SVG files.
+These frequency plots do not reproduce the complete layout and antigenic-site
+colour annotations of the final manuscript Figure 4.
+
+## Phylogeny and scope
+
+`PHYLOGENETIC_WORKFLOW.md` documents the verified alignment reconstruction,
+the original IQ-TREE commands and use of
+`scripts/08_export_ancestral_HA_annotations.py` to export ancestral branch
+changes and marginal nucleotide-state probabilities. Ancestral branch changes
+and direct differences from A/Darwin/6/2021 are different comparisons.
+
+This file documents the Nextclade-to-substitution-table workflow. It does not
+claim complete reproduction of sequence selection, laboratory surveillance
+analyses or final figure assembly. Sequence metadata and surveillance tables
+require their respective source data and are not generated by script 07.
