@@ -1,7 +1,15 @@
-pandas
-numpy
-matplotlib
-openpyxl
-biopython
-seaborn
-cartopy
+# Python dependencies for the published HA analysis scripts.
+# Verified reproduction environment: Python 3.12.14.
+# These versions document revision-stage verification;
+# they do not describe a recovered historical environment.
+
+# Scripts 02, 06, 07 and 08 use the Python standard library.
+# Script 03 requires Matplotlib and its NumPy dependency.
+
+numpy==2.3.5
+matplotlib==3.10.8
+
+# External tools must be installed separately:
+# Nextclade 3.26.0
+# MAFFT 7.526
+# IQ-TREE 3.1.2
