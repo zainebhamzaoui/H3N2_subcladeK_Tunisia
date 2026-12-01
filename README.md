@@ -173,28 +173,87 @@ J.2 vaccine references from the remaining viruses. Ancestral branch-change
 directions follow this displayed orientation and are model-based estimates.
 They compare reconstructed internal nodes, whereas substitution frequencies
 compare observed Tunisian K sequences directly with A/Darwin/6/2021.
+## Public verification packages
 
-## Reproduction boundaries and remaining components
+The following archives contain checked code, aggregate inputs and verification
+outputs. Extract each archive and follow its included README.
 
-The published commands and scripts reproduce the checked substitution table,
-provide a verified route to the original alignment from the prepared coding
-sequences, and export the checked ancestral annotations. The following
-components remain incomplete in this public repository:
+- [Surveillance and Figure 1 verification](H3N2_Figure1_reconstruction.zip):
+  revision-stage scripts reconstruct the descriptive surveillance summaries
+  and verify counts against Tables 1, S3 and S5. Public aggregate inputs and
+  curated sequence metadata allow an equivalent two-panel plot to be generated.
+  The pre-existing manuscript Figure 1 is retained as a reference; its exact
+  artwork is not automatically regenerated. The private laboratory workbook
+  is not included.
 
-- Executable reconstruction of sequence preparation and international
-  comparator selection from the full original GISAID candidate pool. The
-  selection strategy was recovered from original records and described in the
-  manuscript; the workflows here start from the final curated coding sequences.
-- Laboratory surveillance aggregation and figure-generation code described in
-  the manuscript.
-- Complete assembly of the final figures. Figure 3 annotation text is exported
-  by script 08, but final tree styling and layout remain manual. Script 03
-  provides frequency plots rather than the complete final Figure 4 layout.
-- Synchronization of all supplementary metadata and surveillance tables with
-  the final submitted manuscript. Script 07 generates the HA substitution table;
-  it does not generate the other supplementary tables.
+- [Figure 2 reproduction](H3N2_Figure2_reproduction.zip):
+  plotting code, verified governorate-level aggregates, the boundary layer,
+  attribution information and software requirements. The regenerated image
+  matched the retained high-resolution figure pixel-for-pixel in the checked
+  environment.
 
-Complete end-to-end reproduction of every manuscript analysis and final figure
-is therefore not claimed. Once the remaining repository updates are complete,
-record the exact submitted commit or release identifier in the manuscript so
-that readers can identify the corresponding fixed version.
+- [Ancestral reconstruction outputs](H3N2_67_ancestral_outputs.zip):
+  the original ASR tree with named internal nodes, seven annotated amino acid
+  changes, 42 nucleotide-state records, iTOL branch annotations and verification
+  information. These outputs support Figure 3 and Supplementary Table S6.
+
+- [Original maximum-likelihood tree](H3N2_67_SHaLRT_UFBoot.nwk):
+  the unchanged original IQ-TREE result for the 67-sequence dataset.
+  Combined branch-support labels are ordered as SH-aLRT / ultrafast bootstrap.
+
+The archive-based checks used Python 3.12.14, NumPy 2.3.5 and Matplotlib 3.10.8.
+The optional private-workbook aggregation step additionally uses openpyxl 3.1.5.
+Each package includes its software requirements and verification documentation.
+Scripts prepared during revision are identified explicitly.
+
+## Supplementary metadata and numerical results
+
+- [Table S1: Tunisian HA metadata](supplementary_tables/Supplementary_Table_S1_Tunisian_HA_sequence_metadata.csv)
+- [Table S2: international comparator metadata](supplementary_tables/Supplementary_Table_S2_international_HA_sequence_metadata.csv)
+- [Table S4: HA substitutions](supplementary_tables/Supplementary_Table_S4_HA_substitutions.csv)
+
+The Table S1 CSV distinguishes analysis collection dates and governorates from
+the originally exported GISAID annotations. For A/Tunisia/11653/2025
+(EPI_ISL_20324682), the analysis uses the author-confirmed NRL collection date
+of 20 December 2025; the exported GISAID date of 9 December is preserved in a
+separate column. Submitter information does not alone identify the sequencing
+laboratory.
+
+The surveillance archive contains the aggregate summaries corresponding to
+Tables 1, S3 and S5, including all weekly tested denominators. The ancestral
+outputs archive contains the nucleotide-state probabilities underlying Table S6.
+
+## Reproduction boundaries
+
+The HA workflows start from the final curated 67-sequence coding-region set.
+The selection strategy is described in the manuscript and the retained
+accessions are provided. Preparation of the coding-sequence input and selection
+from the full original GISAID candidate pool are not completely automated here.
+
+The surveillance aggregation scripts were reconstructed during revision and
+checked against the supplied laboratory workbook and manuscript tables. They
+are not presented as recovered historical code. Individual laboratory records
+are not publicly redistributed.
+
+Figure-specific scope is as follows:
+
+- Figure 1: the code verifies the numerical inputs and generates an equivalent
+  plot. The retained manuscript artwork is provided for reference; identical
+  reproduction of its original layout is not claimed.
+- Figure 2: the retained high-resolution image was reproduced in the recorded
+  verification environment.
+- Figure 3: the original trees, inferred branch changes, nucleotide-state
+  probabilities and annotation exporter are available. Final tree styling,
+  label positioning and other layout choices remain manual.
+- Figure 4: substitution counts, frequencies and antigenic-site annotations are
+  available in Table S4. Script 03 generates frequency plots; it does not
+  regenerate the exact schematic layout of the manuscript figure.
+
+The repository supports verification of the numerical results and documented
+computational workflows. Automatic recreation of every historical preparation
+step and all final figure artwork is not claimed.
+
+After the final repository updates, record the exact commit corresponding to
+the manuscript version being submitted.
+
+
