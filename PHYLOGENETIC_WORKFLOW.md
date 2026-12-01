@@ -29,6 +29,54 @@ The revised Nextclade analysis used Web v3.26.0 with dataset `nextstrain/flu/h3n
 Repeated records for the same strain were curated before constructing these inputs. Distinct strains with identical HA sequences were retained. The 67-sequence alignment contains 53 distinct nucleotide profiles. Four IUPAC nucleotide symbols occur in Tunisian sequences (one W, two R and one Y) and were retained in the alignment.
 
 The selection and curation criteria are described in the manuscript. This workflow reproduces alignment and downstream analysis from the final curated coding-sequence set; it does not implement the search and selection of comparators from the complete international candidate pool.
+## Archived original outputs
+
+The original maximum-likelihood tree is available as
+[H3N2_67_SHaLRT_UFBoot.nwk](H3N2_67_SHaLRT_UFBoot.nwk).
+This file is byte-for-byte identical to the original H3N2_67.treefile.
+It contains 67 tips, with combined branch-support labels ordered as
+SH-aLRT / ultrafast bootstrap.
+
+To use the published tree with the original filename expected by the commands
+below, create a working copy:
+
+```bash
+cp H3N2_67_SHaLRT_UFBoot.nwk H3N2_67.treefile
+```
+
+This copy changes the filename only; it does not modify the tree or its rooting.
+
+Additional verified results are available in
+[H3N2_67_ancestral_outputs.zip](H3N2_67_ancestral_outputs.zip).
+After extraction, the folder H3N2_67_ancestral_outputs contains:
+
+- H3N2_67_ASR.treefile: the original ancestral-reconstruction tree, with the
+  internal node identifiers used in Supplementary Table S6.
+- HA_ancestral_branch_changes.tsv: the seven annotated amino acid changes,
+  including flanking nodes, codons, coding positions, nucleotide-state
+  probabilities and branch-support values.
+- HA_ancestral_nucleotide_probabilities.tsv: 42 records covering the three
+  codon positions at both flanking nodes for each of the seven changes,
+  with the reconstructed state and p_A, p_C, p_G and p_T.
+- Substitutions_branches_iTOL.txt: the three exported branch annotations.
+- ancestral_annotation_summary.json: subclade counts, annotation anchors
+  and hashes of the original inputs.
+- README_ancestral_outputs.md and verification_manifest.json: interpretation,
+  provenance and verification information.
+
+These archived results preserve the values reported in the manuscript.
+The probabilities are marginal nucleotide-state probabilities, not joint
+probabilities for codons or amino acid substitutions.
+
+The archive does not include the full H3N2_67_ASR.state file. To rerun the
+annotation exporter, generate that file using the alignment and ancestral-state
+command documented below. The archived tables provide the probabilities
+underlying the seven reported branch changes.
+
+The original inference commands below are retained as recorded. In particular,
+the ancestral-state command did not specify an explicit random seed; the
+maximum-likelihood seed must not be attributed to that command.
+
 
 ## Verified alignment reconstruction
 
